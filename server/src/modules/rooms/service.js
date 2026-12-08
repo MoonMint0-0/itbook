@@ -56,5 +56,9 @@ export async function remove(id) {
 //   5. return { photoUrl };
 // ═══════════════════════════════════════════════════════════════════
 export async function addPhoto(id, file) {
-  throw new AppError(501, 'NOT_IMPLEMENTED', 'Загрузка фото не реализована (день 2)');
+  await getById(id);
+  if(!file) fail("Файл не передан (поле photo)")
+  const photoUrl = `/uploads/${file.filename}`
+  await repo.updatePhoto(id, photoUrl)
+  return { photoUrl }
 }
