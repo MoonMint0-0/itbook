@@ -9,7 +9,24 @@ import * as repo from './repo.js';
 // Невалидные числа -> 400 (проверит stage4: capacity=abc).
 // ═══════════════════════════════════════════════════════════════════
 export async function list(filters) {
-  return repo.findAll();
+  const result ={}
+
+  if(filters.q!==undefined){
+    const q = String(filters.q).trim().slice(0,100)
+    if(q){
+      result.q=q
+    }
+  }
+
+  if(filters.capacity!==undefined){
+    result.capacity=asInt(filters.capacity,"capacity",{min:0})
+  }
+
+  if(filters.floor!==undefined){
+    result.floor=asInt(filters.floor,"floor",{min:0})
+  }
+
+  return repo.findAll(result);
 }
 
 export async function getById(id) {
